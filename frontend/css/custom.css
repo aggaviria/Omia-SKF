@@ -1,0 +1,99 @@
+/* Estilos personalizados para el dashboard */
+
+.badge-status {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.status-vencido {
+    background-color: #dc3545;
+    color: white;
+}
+
+.status-riesgo {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.status-ok {
+    background-color: #28a745;
+    color: white;
+}
+
+.progress-bar-custom {
+    height: 1.5rem;
+    font-size: 0.875rem;
+}
+
+.table-proyectos tbody tr {
+    cursor: pointer;
+}
+
+.table-proyectos tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.alert-badge {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.alert-badge.critica {
+    background-color: #dc3545;
+}
+
+.alert-badge.alta {
+    background-color: #fd7e14;
+}
+
+.alert-badge.media {
+    background-color: #ffc107;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e9ecef;
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.75rem;
+    top: 0.25rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #e9ecef;
+    border: 2px solid #fff;
+}
+
+.timeline-item.completado::before {
+    background: #28a745;
+}
+
+.timeline-item.actual::before {
+    background: #007bff;
+}
+
+.timeline-item.bloqueado::before {
+    background: #dc3545;
+}
+

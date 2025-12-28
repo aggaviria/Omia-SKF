@@ -1,0 +1,78 @@
+COLUMNAS ENCONTRADAS:
+================================================================================
+  1. GERENCIA 
+  2. CARPETA
+  3. OT
+  4. ESTADO
+  5. PXQ
+  6. SOLICITADO POR
+  7. ESPECIALIDAD
+  8. GESTOR ECOPETROL
+  9. INVENTARIO
+ 10. TAG
+ 11. COMPONENTE DE FALLA
+ 12. ALCANCE DEL SERVICIO
+ 13. TIPO DE SERVICIO
+ 14. PLANEADOR 
+OMIA  SKF
+ 15. Recepción de la
+solicitud
+ 16. Inicio
+Proceso de Seguimiento
+y Control
+ 17. Envió de alcance
+a Gerencia de
+Desarrollo
+ 18. Entrega de
+Información para
+Cotización
+ 19. Cotización de servicios
+Abastecimiento
+ 20. Evaluacion Economica y
+proceso de
+estructuración
+ 21. Generación de la oferta
+del servicio y
+Soportes Requeridos
+ 22. Entrega de la Propuesta al
+Cliente
+ 23. Aprobación
+de la Oferta
+ 24. Creacion de SOLPED
+ 25. N SOLPED 1
+ 26. N SOLPED 2
+ 27. Análisis Economico de
+la SOLPED y Aprobación
+ 28. Consolidado de
+Información para
+ODS
+ 29. Contratación del Servicio
+ODS
+ 30. Aprobación ODS
+ 31. N ODS
+ 32. Ejecución del Servicio
+ 33. % Avance de Ejecucción 
+ 34. Cierre del Servicio
+ 35. Consolidado
+Soportes
+de Facturación
+ 36. Fin
+Proceso de Seguimiento
+y Control
+ 37. Proveedor
+ 38. Moneda
+ 39. Costo Total
+ 40. Duración
+ 41. # Entrada de Mercancia
+ 42. OBSERVACIONES
+ 43. Creación SOLPED borrador
+ 44. Dias acumulado
+ 45. Dias Total
+ 46. Dias acumulado 
+ 47. Fecha proyectada de inicio
+ 48. Fecha proyectada de finalización
+ 49. Fecha de Inicio Real de ODS
+ 50. Fecha de Finalización Real de ODS
+ 51. Clase
+ 52. Evaluación de Desempeño
+ 53. Avance Real

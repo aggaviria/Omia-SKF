@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+    <title>Control de Proyectos - Dashboard</title>
+    
+    <!-- Tabler CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/css/tabler.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/css/tabler-flags.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/css/tabler-payments.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/css/tabler-vendors.min.css" rel="stylesheet"/>
+    
+    <!-- Custom CSS -->
+    <link href="css/custom.css" rel="stylesheet"/>
+</head>
+<body>
+    <div class="page">
+        <!-- Navbar -->
+        <header class="navbar navbar-expand-md d-print-none">
+            <div class="container-xl">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
+                    <a href=".">
+                        <span>Control de Proyectos</span>
+                    </a>
+                </h1>
+                <div class="navbar-nav flex-row order-md-last">
+                    <div class="nav-item d-none d-md-flex me-3">
+                        <div class="btn-list">
+                            <span class="badge bg-red" id="badge-vencidos">0</span>
+                            <span class="badge bg-yellow" id="badge-riesgo">0</span>
+                            <span class="badge bg-green" id="badge-ok">0</span>
+                        </div>
+                    </div>
+                    <div class="nav-item">
+                        <button class="btn btn-outline-primary" id="btn-sync" title="Sincronizar">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-refresh" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/>
+                                <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-wrapper">
+            <!-- Page header -->
+            <div class="page-header d-print-none">
+                <div class="container-xl">
+                    <div class="row g-2 align-items-center">
+                        <div class="col">
+                            <div class="page-pretitle">Sistema de Control</div>
+                            <h2 class="page-title">Dashboard de Proyectos</h2>
+                        </div>
+                        <div class="col-auto ms-auto d-print-none">
+                            <div class="btn-list">
+                                <button class="btn btn-primary" id="btn-upload-excel">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                        <path d="M14 3v4a1 1 0 0 0 1 1h4"/>
+                                        <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>
+                                        <line x1="12" y1="11" x2="12" y2="17"/>
+                                        <polyline points="9 14 12 11 15 14"/>
+                                    </svg>
+                                    Cargar Excel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page body -->
+            <div class="page-body">
+                <div class="container-xl">
+                    <!-- Stats Cards -->
+                    <div class="row row-deck row-cards mb-3">
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center">
+                                        <div class="subheader">Total Proyectos</div>
+                                    </div>
+                                    <div class="h1 mb-3" id="stat-total">0</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center">
+                                        <div class="subheader">Vencidos</div>
+                                    </div>
+                                    <div class="h1 mb-3 text-red" id="stat-vencidos">0</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center">
+                                        <div class="subheader">En Riesgo</div>
+                                    </div>
+                                    <div class="h1 mb-3 text-yellow" id="stat-riesgo">0</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center">
+                                        <div class="subheader">Facturados</div>
+                                    </div>
+                                    <div class="h1 mb-3 text-green" id="stat-facturados">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <label class="form-label">Estado</label>
+                                    <select class="form-select" id="filter-estado">
+                                        <option value="">Todos</option>
+                                        <option value="REGISTRADO">Registrado</option>
+                                        <option value="PXQ_PENDIENTE">PxQ Pendiente</option>
+                                        <option value="PXQ_RECIBIDO">PxQ Recibido</option>
+                                        <option value="SOLPED_PENDIENTE">SOLPED Pendiente</option>
+                                        <option value="SOLPED_AUTORIZADA">SOLPED Autorizada</option>
+                                        <option value="ODS_VIGENTE">ODS Vigente</option>
+                                        <option value="EN_EJECUCION">En Ejecución</option>
+                                        <option value="SERVICIO_EJECUTADO">Servicio Ejecutado</option>
+                                        <option value="FACTURACION_PENDIENTE">Facturación Pendiente</option>
+                                        <option value="FACTURADO">Facturado</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Gestor</label>
+                                    <input type="text" class="form-control" id="filter-gestor" placeholder="Buscar gestor...">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Proveedor</label>
+                                    <input type="text" class="form-control" id="filter-proveedor" placeholder="Buscar proveedor...">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Ítem</label>
+                                    <input type="text" class="form-control" id="filter-item" placeholder="Buscar ítem...">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">&nbsp;</label>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-primary w-100" id="btn-filter">Filtrar</button>
+                                        <button class="btn btn-success" id="btn-new">Nuevo</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Proyectos</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="table-container">
+                                <div class="table-responsive">
+                                    <table class="table table-vcenter card-table" id="table-proyectos">
+                                        <thead>
+                                            <tr>
+                                                <th>Ítem</th>
+                                                <th>Estado</th>
+                                                <th>Gestor</th>
+                                                <th>Proveedor</th>
+                                                <th>Avance</th>
+                                                <th>Alertas</th>
+                                                <th class="w-1">Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="table-body">
+                                            <tr>
+                                                <td colspan="7" class="text-center">
+                                                    <div class="spinner-border" role="status">
+                                                        <span class="visually-hidden">Cargando...</span>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detalle -->
+    <div class="modal modal-blur fade" id="modal-detalle" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detalle del Proyecto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modal-body-content">
+                    <!-- Contenido dinámico -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger me-auto" id="btn-delete-item" style="display:none">Eliminar</button>
+                    <button type="button" class="btn btn-primary" id="btn-save-item" style="display:none">Guardar</button>
+                    <button type="button" class="btn" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabler JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/js/tabler.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/api.js"></script>
+    <script src="js/offline.js"></script>
+    <script src="js/validations.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
+

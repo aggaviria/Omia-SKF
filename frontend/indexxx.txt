@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Servicios - Power BI Light</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f5f7fa;
+    }
+    .card {
+      border-radius: 12px;
+    }
+    .badge {
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container-fluid p-4">
+
+  <!-- ================= KPIs ================= -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted">Servicios Activos</h6>
+          <h3>24</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted">Costo Total</h6>
+          <h3>$1.250.000</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted">% Avance Promedio</h6>
+          <h3>68%</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted">Pendientes VoBo / EM</h6>
+          <h3>5</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= AVANCE ================= -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h6>Avance vs Facturación</h6>
+      <div class="progress mb-2">
+        <div class="progress-bar bg-success" style="width: 70%">70%</div>
+      </div>
+      <small class="text-muted">Facturación ejecutada: 60%</small>
+    </div>
+  </div>
+
+  <!-- ================= TABLA ================= -->
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h5 class="mb-3">Servicios</h5>
+
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>Ítem</th>
+            <th>Estado</th>
+            <th>Proveedor</th>
+            <th>% Avance</th>
+            <th>Costo</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SRV-001</td>
+            <td><span class="badge bg-success">Activo</span></td>
+            <td>SKF</td>
+            <td>70%</td>
+            <td>$120.000</td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary"
+                      data-bs-toggle="modal"
+                      data-bs-target="#detalleModal">
+                Ver detalle
+              </button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>SRV-002</td>
+            <td><span class="badge bg-warning">Pendiente</span></td>
+            <td>Proveedor X</td>
+            <td>40%</td>
+            <td>$80.000</td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary"
+                      data-bs-toggle="modal"
+                      data-bs-target="#detalleModal">
+                Ver detalle
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= MODAL DETALLE ================= -->
+<div class="modal fade" id="detalleModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Detalle del Servicio</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <h6 class="text-primary">Descripción General</h6>
+        <div class="row g-3">
+          <div class="col-md-3"><strong>Ítem:</strong> SRV-001</div>
+          <div class="col-md-3"><strong>Estado:</strong> Activo</div>
+          <div class="col-md-3"><strong>OT/SP:</strong> 45001234</div>
+          <div class="col-md-3"><strong>Aviso:</strong> 890123</div>
+
+          <div class="col-md-6"><strong>Descripción del Alcance:</strong> Servicio de mantenimiento</div>
+          <div class="col-md-3"><strong>TAG:</strong> TAG-123</div>
+          <div class="col-md-3"><strong>Ubicación:</strong> Planta A</div>
+
+          <div class="col-md-3"><strong>Periodicidad:</strong> Anual</div>
+          <div class="col-md-3"><strong>Especialidad:</strong> Mecánica</div>
+          <div class="col-md-3"><strong>Clase:</strong> Preventivo</div>
+          <div class="col-md-3"><strong>Tipo:</strong> Servicio</div>
+        </div>
+
+        <hr>
+
+        <h6 class="text-primary">Gestión PxQ</h6>
+        <div class="row g-3">
+          <div class="col-md-4"><strong>Solicitud:</strong> Sí</div>
+          <div class="col-md-4"><strong>Desarrollo:</strong> En proceso</div>
+          <div class="col-md-4"><strong>PxQ:</strong> Aprobado</div>
+        </div>
+
+        <hr>
+
+        <h6 class="text-primary">SOLPED / ODS</h6>
+        <div class="row g-3">
+          <div class="col-md-4"><strong>SOLPED:</strong> 56000123</div>
+          <div class="col-md-4"><strong>Status:</strong> Autorizada</div>
+          <div class="col-md-4"><strong>ODS:</strong> 7000456</div>
+        </div>
+
+        <hr>
+
+        <h6 class="text-primary">Servicio</h6>
+        <div class="row g-3">
+          <div class="col-md-4"><strong>Proveedor:</strong> SKF</div>
+          <div class="col-md-4"><strong>Moneda:</strong> USD</div>
+          <div class="col-md-4"><strong>Costo Total:</strong> $120.000</div>
+
+          <div class="col-md-4"><strong>Inicio:</strong> 01/06/2025</div>
+          <div class="col-md-4"><strong>Fin:</strong> 30/06/2025</div>
+          <div class="col-md-4"><strong>Calificación:</strong> ⭐⭐⭐⭐</div>
+        </div>
+
+        <hr>
+
+        <h6 class="text-primary">Facturación</h6>
+        <div class="row g-3">
+          <div class="col-md-3"><strong>VoBo:</strong> Sí</div>
+          <div class="col-md-3"><strong>Valor:</strong> $72.000</div>
+          <div class="col-md-3"><strong>% Avance:</strong> 60%</div>
+          <div class="col-md-3"><strong># EM:</strong> 12345</div>
+        </div>
+
+        <hr>
+
+        <h6 class="text-primary">Otros</h6>
+        <div class="row g-3">
+          <div class="col-md-12"><strong>Observaciones:</strong> Servicio en ejecución normal.</div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
